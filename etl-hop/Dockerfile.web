@@ -1,0 +1,8 @@
+# Hop Web (GUI no navegador) com python3 para gerar o ambiente Hop a partir do .env.
+# O plugin MongoDB e o driver PostgreSQL já vêm na imagem oficial.
+FROM apache/hop-web:2.20.0
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3-minimal \
+ && rm -rf /var/lib/apt/lists/*
+USER hop

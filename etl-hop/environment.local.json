@@ -1,0 +1,32 @@
+{
+  "variables": [
+    {
+      "name": "PROJECT_HOME",
+      "value": "/files/etl-hop"
+    },
+    {
+      "name": "DB_HOST",
+      "value": "dw-local"
+    },
+    {
+      "name": "DB_PORT",
+      "value": "5432"
+    },
+    {
+      "name": "DB_NAME",
+      "value": "universidade_dw_test"
+    },
+    {
+      "name": "DW_DB_NAME",
+      "value": "universidade_dw_test"
+    },
+    {
+      "name": "ETL_DB_USER",
+      "value": "etl_local"
+    },
+    {
+      "name": "ETL_DB_PASSWORD",
+      "value": "hop-local-test-only"
+    }
+  ]
+}
