@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>etl_2026_local</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <description>Teste local: CSVs com turmas de 2026 e carga do esquema estrela num PostgreSQL local.</description>
+  <extended_description/>
+  <workflow_version/>
+  <created_user/>
+  <created_date/>
+  <modified_user/>
+  <modified_date/>
+  <parameters/>
+  <actions>
+    <action>
+      <name>Start</name><type>SPECIAL</type><attributes/>
+      <DayOfMonth>1</DayOfMonth><hour>12</hour><intervalMinutes>60</intervalMinutes><intervalSeconds>0</intervalSeconds><minutes>0</minutes><repeat>N</repeat><schedulerType>0</schedulerType><weekDay>1</weekDay><parallel>N</parallel><xloc>80</xloc><yloc>100</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Preparar staging</name><type>SQL</type><attributes/>
+      <sql/><useVariableSubstitution>N</useVariableSubstitution><sqlfromfile>T</sqlfromfile><sqlfilename>${PROJECT_HOME}/sql/00_landing.sql</sqlfilename><sendOneStatement>F</sendOneStatement><connection>DW_Warehouse</connection><parallel>N</parallel><xloc>250</xloc><yloc>100</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Importar CSVs 2026</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/00_csv_landing_2026.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>420</xloc><yloc>100</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Criar esquema DW</name><type>SQL</type><attributes/>
+      <sql/><useVariableSubstitution>N</useVariableSubstitution><sqlfromfile>T</sqlfromfile><sqlfilename>${PROJECT_HOME}/sql/01_schema.sql</sqlfilename><sendOneStatement>F</sendOneStatement><connection>DW_Warehouse</connection><parallel>N</parallel><xloc>80</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Preparar DW</name><type>SQL</type><attributes/>
+      <sql/><useVariableSubstitution>N</useVariableSubstitution><sqlfromfile>T</sqlfromfile><sqlfilename>${PROJECT_HOME}/sql/02_preparar_dw.sql</sqlfilename><sendOneStatement>F</sendOneStatement><connection>DW_Warehouse</connection><parallel>N</parallel><xloc>250</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Dim departamento</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/03_dim_departamento.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>420</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Dim semestre</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/04_dim_semestre.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>590</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Dim disciplina</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/05_dim_disciplina.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>760</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Dim professor</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/06_dim_professor.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>930</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Fato turma</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/07_fato_turma.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>1100</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Ponte turma professor</name><type>PIPELINE</type><attributes/>
+      <add_date>N</add_date><add_time>N</add_time><clear_files>N</clear_files><clear_rows>N</clear_rows><create_parent_folder>N</create_parent_folder><exec_per_row>N</exec_per_row><filename>${PROJECT_HOME}/pipelines/08_fato_turma_professor.hpl</filename><logext/><logfile/><loglevel>Basic</loglevel><parameters><pass_all_parameters>Y</pass_all_parameters></parameters><params_from_previous>N</params_from_previous><run_configuration>local</run_configuration><set_append_logfile>N</set_append_logfile><set_logfile>N</set_logfile><wait_until_finished>Y</wait_until_finished><parallel>N</parallel><xloc>1270</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+    <action>
+      <name>Validar DW</name><type>SQL</type><attributes/>
+      <sql/><useVariableSubstitution>N</useVariableSubstitution><sqlfromfile>T</sqlfromfile><sqlfilename>${PROJECT_HOME}/sql/03_validar_dw.sql</sqlfilename><sendOneStatement>T</sendOneStatement><connection>DW_Warehouse</connection><parallel>N</parallel><xloc>1440</xloc><yloc>270</yloc><attributes_hac/>
+    </action>
+  </actions>
+  <hops>
+    <hop><from>Start</from><to>Preparar staging</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>Preparar staging</from><to>Importar CSVs 2026</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Importar CSVs 2026</from><to>Criar esquema DW</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Criar esquema DW</from><to>Preparar DW</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Preparar DW</from><to>Dim departamento</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Dim departamento</from><to>Dim semestre</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Dim semestre</from><to>Dim disciplina</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Dim disciplina</from><to>Dim professor</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Dim professor</from><to>Fato turma</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Fato turma</from><to>Ponte turma professor</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Ponte turma professor</from><to>Validar DW</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+  </hops>
+  <notepads/>
+  <attributes/>
+</workflow>

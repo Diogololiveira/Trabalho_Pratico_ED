@@ -1,0 +1,47 @@
+services:
+  hop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: universidade-hop:2.20.0
+    working_dir: /files/etl-hop
+    volumes:
+      - .:/files/etl-hop
+      - ../csvs:/files/csvs:ro
+    env_file:
+      - path: ../.env
+        required: false
+    entrypoint: ["/bin/bash", "/files/etl-hop/scripts/docker-entrypoint.sh"]
+    environment:
+      PROJECT_HOME: /files/etl-hop
+      HOP_PROJECT_NAME: universidade
+      HOP_PROJECT_FOLDER: /files/etl-hop
+      HOP_PROJECT_CONFIG_FILE_NAME: project-config.json
+      HOP_FILE_PATH: /files/etl-hop/workflows/etl_universidade.hwf
+      HOP_RUN_CONFIG: local
+      HOP_DRIVERS_DOWNLOAD: postgresql
+
+  # GUI do Hop no navegador: docker compose up hop-web  →  http://localhost:8080/ui
+  # Já abre com o projeto "universidade" e o ambiente "etl" (credenciais do ../.env).
+  hop-web:
+    profiles: [web]
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: universidade-hop-web:2.20.0
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/files/etl-hop
+      - ../csvs:/files/csvs:ro
+    env_file:
+      - path: ../.env
+        required: false
+    entrypoint: ["/bin/bash", "/files/etl-hop/scripts/docker-entrypoint.sh"]
+    environment:
+      HOP_START_SCRIPT: /tmp/run-web.sh
+      HOP_WEB_CONF: /usr/local/tomcat/webapps/ROOT/hop-conf.sh
+      PROJECT_HOME: /files/etl-hop
+      HOP_PROJECT_NAME: universidade
+      HOP_PROJECT_FOLDER: /files/etl-hop
+      HOP_PROJECT_CONFIG_FILE_NAME: project-config.json

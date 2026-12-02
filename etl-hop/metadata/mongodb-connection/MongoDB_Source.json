@@ -1,0 +1,22 @@
+{
+  "name": "MongoDB_Source",
+  "connectionType": "STANDARD",
+  "hostname": "${HOP_MONGO_HOST}",
+  "port": "${HOP_MONGO_PORT}",
+  "appName": "${HOP_MONGO_APP_NAME}",
+  "dbName": "${HOP_MONGO_DATABASE}",
+  "authenticationDatabaseName": "${HOP_MONGO_AUTH_SOURCE}",
+  "authenticationUser": "${HOP_MONGO_USER}",
+  "authenticationPassword": "${HOP_MONGO_PASSWORD}",
+  "authenticationMechanism": "SCRAM_SHA_256",
+  "connectTimeoutMs": "8000",
+  "socketTimeoutMs": "",
+  "replicationTimeoutMs": "",
+  "readPreference": "PRIMARY",
+  "readPrefTagSets": "",
+  "writeConcern": "",
+  "journaled": true,
+  "usingKerberos": false,
+  "usingSslSocketFactory": false,
+  "usingAllReplicaSetMembers": false
+}
