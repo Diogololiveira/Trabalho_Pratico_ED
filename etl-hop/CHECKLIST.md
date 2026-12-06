@@ -49,8 +49,9 @@ Histórico: em 01–02/12 a versão anterior (esquema estrela dentro do database
 - 61 turmas CSV (componentes com códigos `CAA`/`UFS`) e 1 turma do CRUD ficam sem departamento (`departamento_key` nulo).
 
 ## Pendente — essencial
-- [ ] Adicionar ao `../.env`: `DW_DB_NAME=universidade_dw`, `ETL_DB_USER=etl_hop` e `ETL_DB_PASSWORD` (senha forte, ex.: `openssl rand -base64 24`).
-- [ ] Criar no RDS o database e o usuário: `./scripts/setup_rds.sh` (usa o master só para isso).
+- [x] RDS próprio para o DW criado e `.env` com `DW_DB_HOST`, `DW_DB_PORT`, `DW_DB_NAME`, `ETL_DB_USER`, `ETL_DB_PASSWORD` (05/12/2026). Conexão `DW_Warehouse` e `setup_rds.sh` adaptados a dois servidores.
+- [ ] Liberar acesso ao RDS do DW (05/12: o endpoint resolve para IP privado da VPC, então a conexão falha de fora da AWS): **Modify → Public access: Publicly accessible**, e no security group uma regra de entrada PostgreSQL 5432 do seu IP.
+- [ ] Rodar `./scripts/setup_rds.sh`: cria `etl_hop` no RDS do CRUD (só leitura) e no RDS do DW (com o database `universidade_dw`). Se o master do DW for diferente, definir `DW_DB_USER`/`DW_DB_PASSWORD` no `.env`.
 - [ ] Reiniciar o Hop Web para pegar as novas variáveis: `docker compose up -d --force-recreate hop-web`.
 - [ ] Rodar o workflow completo no RDS (`docker compose run --rm hop` ou ▶ em `etl_universidade` no Hop Web) e confirmar que **Validar DW** passa. É a primeira execução completa da nova versão: fato, ponte e validação ainda não foram confirmados.
 - [ ] Atualizar README, este checklist e o roteiro de apresentação com a nova arquitetura e os números reais da carga (o fato CSV deve ficar perto de 73 mil turmas; as consultas analíticas mudam).

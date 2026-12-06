@@ -17,6 +17,14 @@
       "value": "universidade_dw_test"
     },
     {
+      "name": "DW_DB_HOST",
+      "value": "dw-local"
+    },
+    {
+      "name": "DW_DB_PORT",
+      "value": "5432"
+    },
+    {
       "name": "DW_DB_NAME",
       "value": "universidade_dw_test"
     },
