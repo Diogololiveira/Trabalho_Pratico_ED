@@ -1,7 +1,10 @@
 {
   "engineRunConfiguration": {
-    "Local": { "safe_mode": false }
+    "Local": {
+      "safe_mode": false
+    }
   },
   "name": "local",
-  "description": "Executa workflows localmente no container Apache Hop"
+  "description": "Executa workflows localmente no container Apache Hop",
+  "defaultSelection": true
 }

@@ -1,5 +1,7 @@
 services:
+  # ETL em lote: docker compose run --rm hop  (fora do "docker compose up")
   hop:
+    profiles: [etl]
     build:
       context: .
       dockerfile: Dockerfile
@@ -21,10 +23,9 @@ services:
       HOP_RUN_CONFIG: local
       HOP_DRIVERS_DOWNLOAD: postgresql
 
-  # GUI do Hop no navegador: docker compose up hop-web  →  http://localhost:8080/ui
+  # GUI do Hop no navegador: docker compose up -d  →  http://localhost:8080/ui?project=universidade
   # Já abre com o projeto "universidade" e o ambiente "etl" (credenciais do ../.env).
   hop-web:
-    profiles: [web]
     build:
       context: .
       dockerfile: Dockerfile.web
@@ -40,6 +41,8 @@ services:
     entrypoint: ["/bin/bash", "/files/etl-hop/scripts/docker-entrypoint.sh"]
     environment:
       HOP_START_SCRIPT: /tmp/run-web.sh
+      # Heap fixo no lugar do -XX:+AggressiveHeap da imagem (ver Dockerfile.web sobre a JVM).
+      HOP_OPTIONS: -XX:+UseG1GC -Xms1g -Xmx4g
       HOP_WEB_CONF: /usr/local/tomcat/webapps/ROOT/hop-conf.sh
       PROJECT_HOME: /files/etl-hop
       HOP_PROJECT_NAME: universidade
