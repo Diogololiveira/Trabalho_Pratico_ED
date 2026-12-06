@@ -5,10 +5,10 @@
       "databaseName": "${DW_DB_NAME}",
       "pluginId": "POSTGRESQL",
       "accessType": 0,
-      "hostname": "${DB_HOST}",
+      "hostname": "${DW_DB_HOST}",
       "password": "${ETL_DB_PASSWORD}",
       "pluginName": "PostgreSQL",
-      "port": "${DB_PORT}",
+      "port": "${DW_DB_PORT}",
       "attributes": {
         "SUPPORTS_TIMESTAMP_DATA_TYPE": "Y",
         "QUOTE_ALL_FIELDS": "N",

@@ -6,9 +6,10 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 VARIABLES = (
-    # Mesmo servidor RDS: DB_NAME é o database do CRUD (origem) e DW_DB_NAME o do esquema estrela.
+    # DB_* = RDS do CRUD (origem); DW_DB_* = RDS do esquema estrela (pode ser outra instância).
     # As rotinas de ETL usam o usuário dedicado ETL_DB_USER (DB_USER é o master, só para o setup).
-    "DB_HOST", "DB_PORT", "DB_NAME", "DW_DB_NAME", "ETL_DB_USER", "ETL_DB_PASSWORD",
+    "DB_HOST", "DB_PORT", "DB_NAME", "DW_DB_HOST", "DW_DB_PORT", "DW_DB_NAME",
+    "ETL_DB_USER", "ETL_DB_PASSWORD",
 )
 
 REQUIRED = VARIABLES + ("MONGO_URI",)

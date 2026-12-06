@@ -13,5 +13,6 @@
   },
   "configurationVariables": [],
   "name": "local",
-  "description": ""
+  "description": "",
+  "defaultSelection": true
 }

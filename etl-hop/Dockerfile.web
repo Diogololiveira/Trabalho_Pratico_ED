@@ -1,8 +1,12 @@
 # Hop Web (GUI no navegador) com python3 para gerar o ambiente Hop a partir do .env.
 # O plugin MongoDB e o driver PostgreSQL já vêm na imagem oficial.
+# A JVM da imagem (Temurin 21.0.13) caía com SIGSEGV dentro do GC neste host; trocada por outra build do Java 21.
+FROM eclipse-temurin:21.0.8_9-jre AS jre
 FROM apache/hop-web:2.20.0
 USER root
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3-minimal \
- && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /opt/java/openjdk
+COPY --from=jre /opt/java/openjdk /opt/java/openjdk
 USER hop

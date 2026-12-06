@@ -36,6 +36,8 @@ services:
       DB_HOST: dw-local
       DB_PORT: "5432"
       DB_NAME: universidade_dw_test
+      DW_DB_HOST: dw-local
+      DW_DB_PORT: "5432"
       DW_DB_NAME: universidade_dw_test
       ETL_DB_USER: etl_local
       ETL_DB_PASSWORD: hop-local-test-only
