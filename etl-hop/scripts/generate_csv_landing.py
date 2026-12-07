@@ -103,7 +103,7 @@ def main():
         for tag, value in (("description", ""), ("distribute", "Y"), ("custom_distribution", ""), ("copies", "1")):
             add(tr, tag, value)
         part = ET.SubElement(tr, "partitioning"); add(part, "method", "none"); add(part, "schema_name", "")
-        for tag, value in (("filename", f"/files/csvs/{filename}"), ("filename_field", ""), ("rownum_field", ""), ("include_filename", "N"), ("separator", ","), ("enclosure", '"'), ("header", "Y"), ("buffer_size", "50000"), ("lazy_conversion", "N"), ("add_filename_result", "N"), ("parallel", "N"), ("newline_possible", "N"), ("encoding", "UTF-8")):
+        for tag, value in (("filename", f"${{CSV_DIR}}/{filename}"), ("filename_field", ""), ("rownum_field", ""), ("include_filename", "N"), ("separator", ","), ("enclosure", '"'), ("header", "Y"), ("buffer_size", "50000"), ("lazy_conversion", "N"), ("add_filename_result", "N"), ("parallel", "N"), ("newline_possible", "N"), ("encoding", "UTF-8")):
             add(tr, tag, value)
         fields = ET.SubElement(tr, "fields")
         for field in headers[key]:

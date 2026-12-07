@@ -80,7 +80,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/uni-csv-unidades-academicas-da-ufs.csv</filename>
+    <filename>${CSV_DIR}/uni-csv-unidades-academicas-da-ufs.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -244,7 +244,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/com-csv-componentes-curriculares-da-ufs.csv</filename>
+    <filename>${CSV_DIR}/com-csv-componentes-curriculares-da-ufs.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -584,7 +584,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/doc-csv-docentes-da-ufs.csv</filename>
+    <filename>${CSV_DIR}/doc-csv-docentes-da-ufs.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -715,7 +715,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2020.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2020.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -945,7 +945,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2021.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2021.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -1175,7 +1175,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2022.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2022.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -1405,7 +1405,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2023.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2023.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -1635,7 +1635,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2024.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2024.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -1865,7 +1865,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2025.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2025.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
@@ -2095,7 +2095,7 @@
       <method>none</method>
       <schema_name />
     </partitioning>
-    <filename>/files/csvs/tur-csv-turmas-de-2026.csv</filename>
+    <filename>${CSV_DIR}/tur-csv-turmas-de-2026.csv</filename>
     <filename_field />
     <rownum_field />
     <include_filename>N</include_filename>
