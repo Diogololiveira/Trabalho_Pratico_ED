@@ -182,20 +182,20 @@ Esse comando roda `etl_universidade.hwf`: cria staging, lê os CSVs, extrai cons
 
 O workflow requer `DB_*` e `MONGO_*`; se algum faltar, o container para antes de iniciar o Hop e lista os nomes ausentes.
 
-### Interface gráfica (Hop Web)
+### Interface gráfica (Hop GUI instalado na máquina)
 
-```bash
-cd etl-hop
-docker compose up hop-web
-```
+O Hop Web foi removido (a JVM do Tomcat caía com SIGSEGV neste host). Para abrir e rodar pela interface, use o Hop GUI 2.20 instalado localmente:
 
-Abra **http://localhost:8080/ui?project=universidade**. O Hop Web guarda o projeto na URL; abrindo só `/ui` (ou um link antigo com `project=default`) ele entra no projeto `default`, onde a conexão `DW_Warehouse` não existe e os passos SQL aparecem com aviso.
+1. Gerar o arquivo de ambiente com as variáveis do `../.env` e os caminhos locais (contém senhas; fica no `.gitignore`):
+   ```bash
+   cd etl-hop
+   ./scripts/render_hop_gui_env.sh      # cria environment.etl.json
+   ```
+2. No Hop GUI: **File → Projects → Add project**, nome `universidade`, pasta `etl-hop/`.
+3. **Add environment**: nome `etl`, projeto `universidade`, arquivo de configuração `etl-hop/environment.etl.json`. Selecionar o ambiente `etl` na barra superior.
+4. Abrir `workflows/etl_universidade.hwf` e clicar ▶ com a run configuration `local`.
 
-O entrypoint registra o projeto `universidade` e o ambiente `etl` e também grava as mesmas variáveis do `../.env` na configuração global do Hop dentro do container, porque a sessão da interface não ativa o ambiente sozinha. Assim dá para abrir os workflows, testar as conexões (perspectiva **Metadata**, botão **Test**) e rodar pela interface. As credenciais ficam só dentro do container, nunca no repositório.
-
-A imagem (`Dockerfile.web`) é a `apache/hop-web:2.20.0` oficial mais `python3`; o plugin MongoDB e o driver PostgreSQL já vêm nela. O serviço fica no perfil `web`, então `docker compose run --rm hop` continua rodando só o ETL. A pasta do projeto é montada com escrita: o que for salvo na interface altera os arquivos `.hwf`/`.hpl` do repositório.
-
-Validado em 02/12/2026: workflow e pipelines abrem sem erros, e `MongoDB_Source`, `DW_Warehouse` e `Postgres_Source` passam no **Test**.
+Os pipelines leem os CSVs de `${CSV_DIR}` (no container `/files/csvs`; no GUI, a pasta `../csvs`). Rode `render_hop_gui_env.sh` de novo sempre que mudar o `.env`.
 
 ### Teste local isolado — somente turmas de 2026
 
@@ -223,6 +223,6 @@ Ordem (detalhes em `CHECKLIST.md`, seção "Pendente — essencial"):
 
 1. Adicionar `DW_DB_NAME`, `ETL_DB_USER` e `ETL_DB_PASSWORD` ao `../.env` (modelo em `environment.example.env`).
 2. `./scripts/setup_rds.sh` para criar o database e o usuário no RDS.
-3. `docker compose up -d --force-recreate hop-web` e `docker compose run --rm hop`; conferir que **Validar DW** passa.
+3. `docker compose run --rm hop` (ou ▶ no Hop GUI local); conferir que **Validar DW** passa.
 4. Atualizar README, checklist e roteiro com os números reais.
 5. Versionar no git.

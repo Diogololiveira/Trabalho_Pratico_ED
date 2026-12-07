@@ -57,7 +57,9 @@ def main() -> None:
     uri = os.environ.get("MONGO_URI", "")
     if uri:
         variables.update(mongo_variables(uri, os.environ.get("MONGO_DB", "")))
-    variables["PROJECT_HOME"] = "/files/etl-hop"
+    # Caminhos do container por padrão; o render_hop_gui_env.sh troca pelos da máquina (Hop GUI).
+    variables["PROJECT_HOME"] = os.environ.get("PROJECT_HOME_PATH", "/files/etl-hop")
+    variables["CSV_DIR"] = os.environ.get("CSV_DIR_PATH", "/files/csvs")
     destination = Path(os.environ.get("HOP_ENVIRONMENT_FILE", "/tmp/hop-environment.json"))
     destination.write_text(
         json.dumps({"variables": [{"name": k, "value": v, "description": ""} for k, v in variables.items()]}, ensure_ascii=False),

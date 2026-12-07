@@ -5,6 +5,10 @@
       "value": "/files/etl-hop"
     },
     {
+      "name": "CSV_DIR",
+      "value": "/files/csvs"
+    },
+    {
       "name": "DB_HOST",
       "value": "dw-local"
     },
